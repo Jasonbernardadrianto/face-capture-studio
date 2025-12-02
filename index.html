@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Capture Studio - CV Berbasis Web</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Capture Studio</h1>
+            <p class="subtitle">Ambil foto wajah langsung dari kamera laptop Anda</p>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <!-- Video Preview Section -->
+                <div class="video-section">
+                    <div class="video-container">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                        <div id="face-detection" class="face-detection-box"></div>
+                    </div>
+                    <p class="instruction">Letakkan wajah di dalam kotak untuk deteksi otomatis</p>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section">
+                    <h2>Hasil Foto</h2>
+                    <div id="result-container" class="result-container">
+                        <img id="capturedImage" src="" alt="Foto yang diambil" style="display:none;">
+                        <p id="noImageText" class="no-image-text">Belum ada foto yang diambil</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls">
+                <button id="captureBtn" class="btn btn-primary" disabled>
+                    📷 Ambil Foto
+                </button>
+                <button id="retakeBtn" class="btn btn-secondary" style="display:none;">
+                    🔄 Ulangi
+                </button>
+                <button id="downloadBtn" class="btn btn-success" style="display:none;">
+                    💾 Unduh
+                </button>
+                <button id="refreshBtn" class="btn btn-info">
+                    🔄 Refresh Kamera
+                </button>
+            </div>
+
+            <!-- Information Section -->
+            <div class="info-section">
+                <h3>ℹ️ Informasi Teknologi</h3>
+                <ul>
+                    <li><strong>Face Detection:</strong> YOLO (Ultralytics) atau Haar Cascade (fallback)</li>
+                    <li><strong>Backend:</strong> Flask (Python) dengan REST API</li>
+                    <li><strong>Webcam Access:</strong> getUserMedia API</li>
+                    <li><strong>Canvas Manipulation:</strong> HTML5 Canvas API</li>
+                    <li><strong>Framework Front-end:</strong> Vanilla JavaScript</li>
+                    <li><strong>Kompatibilitas:</strong> Chrome, Firefox, Edge, Safari</li>
+                </ul>
+            </div>
+
+            <!-- CV Profile Section (Optional) -->
+            <div class="profile-section">
+                <h2>Profil CV</h2>
+                <div class="profile-grid">
+                    <div class="profile-item">
+                        <h4>Identitas</h4>
+                        <p>Nama: [Isikan nama Anda]</p>
+                        <p>Universitas: [Nama Universitas]</p>
+                        <p>Program Studi: Teknik Komputer</p>
+                    </div>
+                    <div class="profile-item">
+                        <h4>Keahlian</h4>
+                        <ul>
+                            <li>Computer Vision</li>
+                            <li>Face Detection & Recognition</li>
+                            <li>Web Development</li>
+                            <li>Machine Learning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Face Capture Studio | Tugas Computer Vision</p>
+        </footer>
+    </div>
+
+    <!-- Load script (now connects to YOLO backend via Flask) -->
+    <script src="script.js"></script>
+</body>
+</html>
